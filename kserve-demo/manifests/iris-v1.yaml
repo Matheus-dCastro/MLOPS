@@ -5,11 +5,16 @@ metadata:
 spec:
   transformer:
     containers:
-      - image: local/iris-transformer:v1
+      - image: kind.local/iris-transformer:v1
+        imagePullPolicy: IfNotPresent
         name: kserve-container
+        args:
+          - --explainer_host
+          - sklearn-iris-explainer.default
   explainer:
     containers:
-      - image: local/iris-explainer:v1
+      - image: kind.local/iris-explainer:v1
+        imagePullPolicy: IfNotPresent
         name: kserve-container
   predictor:
     model:
