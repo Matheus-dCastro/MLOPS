@@ -1,0 +1,9 @@
+services:
+  kserve-control:
+    build: .
+    container_name: kserve-control
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./manifests:/workspace/manifests
