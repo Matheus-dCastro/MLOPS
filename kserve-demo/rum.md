@@ -53,8 +53,7 @@ rode isso assim q a porta 8080 for ativada no terminal 1:
 ```bash
     docker exec -it kserve-control kubectl delete -f manifests/iris-v1.yaml    
     docker exec -it kserve-control kubectl apply -f manifests/iris-v1.yaml     
-    docker exec -it kserve-control kubectl wait --for=condition=Ready          
-    --timeout=240s inferenceservice/sklearn-iris
+    docker exec -it kserve-control kubectl wait --for=condition=Ready --timeout=240s inferenceservice/sklearn-iris
     docker exec -it kserve-control kubectl get isvc,pods
 ```
 

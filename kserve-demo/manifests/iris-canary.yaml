@@ -11,14 +11,35 @@ spec:
         args:
           - --explainer_host
           - sklearn-iris-explainer.default
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "128Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
   explainer:
     containers:
       - image: kind.local/iris-explainer:v1
         imagePullPolicy: IfNotPresent
         name: kserve-container
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "128Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
   predictor:
     canaryTrafficPercent: 20
     model:
       modelFormat:
         name: sklearn
       storageUri: "gs://kfserving-examples/models/sklearn/1.0/model-2"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "128Mi"
+        limits:
+          cpu: "500m"
+          memory: "512Mi"
