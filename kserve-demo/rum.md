@@ -48,6 +48,18 @@ kubectl port-forward --address 0.0.0.0 -n kourier-system svc/kourier 8080:80
 
 ---
 
+rode isso assim q a porta 8080 for ativada no terminal 1:
+
+```bash
+    docker exec -it kserve-control kubectl delete -f manifests/iris-v1.yaml    
+    docker exec -it kserve-control kubectl apply -f manifests/iris-v1.yaml     
+    docker exec -it kserve-control kubectl wait --for=condition=Ready          
+    --timeout=240s inferenceservice/sklearn-iris
+    docker exec -it kserve-control kubectl get isvc,pods
+```
+
+n fazer commit das mudanças feitas no terminal nesse ponto apos rodar esse comando
+
 # Test (Abrir Terminal 2 na máquina host)
 
 ## 1. Rota `:predict` (Cliente -> Kourier -> Transformer -> Predictor)
